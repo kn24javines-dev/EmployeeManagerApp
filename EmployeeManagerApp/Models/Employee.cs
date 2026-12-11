@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace EmployeeManagerApp.Models {
     public class Employee {
@@ -11,6 +12,7 @@ namespace EmployeeManagerApp.Models {
         [Required]
         public string Department { get; set; }
 
+        [Precision(18, 2)]
         [Range(1, 1000000)]
         public decimal Salary { get; set; }
 

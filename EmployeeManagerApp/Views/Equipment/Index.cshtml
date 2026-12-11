@@ -1,0 +1,59 @@
+﻿@model IEnumerable<EmployeeManagerApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipment";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Equipment</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        + Add Equipment
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @successMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No equipment has been added yet.
+        <a asp-action="Create" class="alert-link">Add the first item</a>.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">@Html.DisplayNameFor(m => m.ItemName)</th>
+                        <th scope="col">@Html.DisplayNameFor(m => m.Category)</th>
+                        <th scope="col" class="text-end">@Html.DisplayNameFor(m => m.Price)</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ItemName</td>
+                            <td><span class="badge text-bg-secondary">@item.Category</span></td>
+                            <td class="text-end">@item.Price.ToString("N2")</td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
